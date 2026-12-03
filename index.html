@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Città Generativa — Le discussioni su Deliberate</title>
+<meta name="description" content="Milano Digital Week 2026 · La Città Generativa. Per un'IA al servizio della comunità. Partecipa alle sei discussioni su Deliberate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#ff0a4e;
+    --blue:#1665ff;
+    --yellow:#ffe500;
+    --ink:#0b0b0b;
+    --navy:#04112e;
+    --paper:#f4f1ea;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Barlow Condensed",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:24px;line-height:1.35}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* top bar */
+  .top{display:flex;justify-content:flex-end;align-items:center;padding:18px 0}
+  .year{color:var(--red);font-weight:700;font-size:22px}
+
+  /* hero */
+  .hero{position:relative;color:var(--ink);padding:40px 0 8px}
+  .place{margin-top:22px;color:var(--blue);font-weight:600;font-size:24px;line-height:1.25;position:relative;z-index:1}
+  .meta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:40px;position:relative;z-index:1}
+  .pill{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:3px 18px;font-weight:600;font-size:22px}
+  .time{font-weight:600;font-size:24px}
+  h1{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(56px,11vw,120px);line-height:1.08;letter-spacing:-.01em;position:relative;z-index:1}
+  .sub{font-size:clamp(22px,3vw,30px);font-weight:500;margin-top:10px;position:relative;z-index:1}
+
+  /* section titles */
+  .sec{display:flex;align-items:center;gap:16px;margin:56px 0 22px}
+  .sec h2{font-family:"Anton",Impact,sans-serif;font-weight:400;color:var(--red);text-transform:uppercase;font-size:clamp(34px,5vw,54px);line-height:1}
+
+  .question{color:var(--ink);font-weight:600;font-size:clamp(30px,4.4vw,48px);line-height:1.15}
+  .intro{margin-top:18px;max-width:900px}
+
+  /* topic cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .card{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff;transition:transform .15s ease, box-shadow .15s ease}
+  .card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+  .card .num{align-self:flex-start;background:var(--yellow);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);border-bottom-right-radius:10px;font-weight:700;font-size:22px;padding:2px 14px}
+  .card .body{padding:14px 20px 18px;flex:1}
+  .card h3{font-weight:700;font-size:24px;line-height:1.1;text-transform:uppercase;color:var(--blue)}
+  .card p{margin-top:10px;font-size:23px;line-height:1.3}
+.card .go{display:block;text-decoration:none;color:var(--ink);background:var(--yellow);border-top:2px solid var(--ink);font-weight:700;text-transform:uppercase;text-align:center;padding:9px 12px;font-size:20px}
+  .card .go:hover,.card .go:focus-visible{background:var(--red);color:#fff;outline:none}
+
+  /* emerso */
+  .lead{font-size:clamp(24px,3vw,32px);font-weight:400;line-height:1.2;max-width:900px}
+  .lead em{font-style:normal;color:var(--blue)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:26px 0}
+  .stat{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:12px 16px}
+  .stat .n{font-family:"Anton",Impact,sans-serif;font-size:46px;line-height:1;color:var(--red)}
+  .stat .l{font-size:20px;font-weight:400;line-height:1.15;margin-top:6px}
+  .points{list-style:none;display:grid;gap:10px;max-width:900px}
+  .points li{padding-left:30px;position:relative}
+  .points li::before{content:"";position:absolute;left:0;top:.5em;width:16px;height:4px;background:var(--red)}
+  .caveat{margin-top:18px;font-size:22px;color:#555;max-width:900px}
+  details.dis{margin-top:22px;background:#fff;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+  details.dis summary{cursor:pointer;font-weight:700;text-transform:uppercase;font-size:21px;padding:10px 18px;list-style:none}
+  details.dis summary::-webkit-details-marker{display:none}
+  details.dis summary::after{content:" +";color:var(--red)}
+  details.dis[open] summary::after{content:" −"}
+  .tbl{width:100%;border-collapse:collapse;font-size:22px}
+  .tbl th,.tbl td{border-top:1px solid var(--ink);padding:8px 14px;text-align:left;vertical-align:top}
+  .tbl th{background:var(--yellow);font-weight:700}
+  .tbl td:first-child{font-weight:500}
+  @media (max-width:640px){.tbl thead{display:none}.tbl tr{display:block;border-top:2px solid var(--ink);padding:6px 0}.tbl td{display:block;border:0;padding:3px 14px}.tbl td:nth-child(2)::before{content:"Da una parte: ";font-weight:600}.tbl td:nth-child(3)::before{content:"Dall’altra: ";font-weight:600}}
+
+  /* perché nelle card */
+  .card details{border-top:2px dashed var(--ink);margin:0 20px;padding:8px 0 12px}
+  .card summary{cursor:pointer;color:var(--blue);font-weight:700;font-size:17px;text-transform:uppercase;list-style:none}
+  .card summary::-webkit-details-marker{display:none}
+  .card summary::after{content:" +"}
+  .card details[open] summary::after{content:" −"}
+  .card details p{font-size:21px;margin-top:6px}
+
+  /* steps */
+  .note{background:var(--yellow);border:2px solid var(--ink);border-radius:10px;padding:10px 18px;margin-bottom:20px;font-size:23px}
+  .place a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+  .intro a{color:var(--blue);font-weight:600}
+  .all{text-align:center;margin-top:28px}
+  .all a{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;text-transform:uppercase;font-size:22px;border:2px solid var(--ink);border-radius:999px;padding:10px 28px;transition:transform .15s,box-shadow .15s}
+  .all{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+  .all.left{justify-content:flex-start;margin-top:22px}
+  .all a.report{background:var(--yellow);color:var(--ink)}
+  .all a:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--ink)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;counter-reset:s}
+  .step{border:2px solid var(--ink);border-radius:10px;padding:14px 18px;background:#fff}
+  .step b{display:inline-block;background:var(--blue);color:#fff;border-radius:6px;padding:1px 10px;margin-bottom:8px;font-weight:600}
+  .step small{display:block;margin-top:6px;font-size:21px;color:#444}
+
+  footer{margin:64px 0 40px}
+  .orgs{display:flex;flex-wrap:wrap;align-items:center;gap:18px 48px}
+  footer .lab.second{margin-top:36px}
+  .orgs img{height:48px;width:auto;display:block}
+  .orgs img.orbis{height:34px}
+  @media (max-width:560px){.orgs img{height:36px}.orgs img.orbis{height:26px}}
+  footer .lab{color:var(--blue);font-weight:600;font-size:22px;margin-bottom:6px}
+  @media (max-width:560px){.hero{padding:28px 0 8px}.place{font-size:23px}}
+  .all a.report.big{font-size:26px;padding:14px 36px}
+  .band{display:block;width:100vw;margin:28px 0 0 calc(50% - 50vw);background:var(--yellow);color:var(--ink);text-decoration:none;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);transition:background .15s,color .15s}
+  .band span{display:block;max-width:1080px;margin:0 auto;padding:22px 22px;font-family:"Anton",Impact,sans-serif;font-size:clamp(32px,5vw,56px);line-height:1.05;text-transform:uppercase}
+  .band:hover,.band:focus-visible{background:var(--red);color:#fff;outline:none}
+  body{overflow-x:hidden}
+  .eu{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--ink)}
+  .eu img{height:52px;width:auto;display:block}
+  .eu p{font-size:18px;max-width:640px;line-height:1.3}
+  .why{max-width:900px;display:grid;gap:12px}
+  .note.alt{background:#fff}
+  .intro{font-size:22px;font-weight:400}
+  .lead em{font-weight:400}
+  /* blocchi di testo sotto i titoli: stessa dimensione */
+  .intro,.lead,.why,.why p,.txt,.tone,.points,.points li{font-size:26px;font-weight:400;line-height:1.35}
+  .nav{position:sticky;top:0;z-index:50;background:var(--blue);color:#fff;border-bottom:2px solid var(--ink)}
+  .nav-in{max-width:1080px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap}
+  .nav a{color:#fff;text-decoration:none}
+  .nav .brand{font-family:"Anton",Impact,sans-serif;text-transform:uppercase;font-size:26px;line-height:1;letter-spacing:.01em}
+  .nav .links{display:flex;gap:6px 22px;flex-wrap:wrap;font-size:20px;font-weight:600;text-transform:uppercase}
+  .nav .links a{padding:2px 0;border-bottom:2px solid transparent}
+  .nav .links a:hover,.nav .links a[aria-current="page"]{border-bottom-color:var(--yellow)}
+  .nav .links a.ext{background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:0 12px}
+  .nav .links a.ext:hover{background:#fff}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  @media (max-width:640px){.nav .brand{font-size:22px}.nav .links{font-size:17px;gap:4px 14px}}
+  .contact{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+  .contact p{font-size:26px;line-height:1.35}
+  .contact .mail{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:24px;border:2px solid var(--ink);border-radius:999px;padding:8px 26px;transition:transform .15s,box-shadow .15s}
+  .contact .mail:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--ink)}
+  .intro a.tool{font-weight:400;text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">La Città Generativa</a>
+  </div>
+</nav>
+<div class="wrap">
+
+
+  <header class="hero">
+    <div class="meta">
+      <span class="pill">LE DISCUSSIONI CONTINUANO ONLINE</span>
+    </div>
+    <h1>La città<br>generativa</h1>
+    <p class="sub">Per un’IA al servizio della comunità</p>
+    <div class="place">Sei proposte per Milano su Deliberate<br>Comincia da quella che preferisci, poi torna qui<br>per aprirne un’altra.</div>
+  </header>
+
+  <div style="height:48px"></div>
+  <div class="question">Come può l’intelligenza artificiale contribuire a migliorare la vita democratica delle nostre città?</div>
+  <p class="intro">Dai contributi raccolti durante l’incontro sono nate sei proposte per Milano, ora aperte alla discussione su <a class="tool" href="https://deliberate.gr" target="_blank" rel="noopener">Deliberate</a>. Sono una base di discussione, non decisioni già prese: comincia dalla proposta che preferisci e lascia il tuo contributo con commenti, posizioni, domande e proposte.<br>Se hai già creato un account durante l’evento del 1° ottobre, non serve registrarsi di nuovo.</p>
+
+  <div class="sec"><h2>Cosa è emerso il 1° ottobre</h2></div>
+  <p class="lead">Le persone partecipanti non hanno chiesto “più intelligenza artificiale”. Hanno chiesto che a Milano l’IA sia governata <em>come un servizio pubblico</em>: utile, comprensibile, controllabile, accompagnata da persone e luoghi fisici, e attenta ai suoi costi ambientali.</p>
+  <a class="band" href="risultati.html"><span>Scopri i risultati dell’incontro&nbsp;→</span></a>
+
+  <div class="sec"><h2>Perché te lo chiediamo</h2></div>
+  <div class="why">
+    <p>Vogliamo presentare queste proposte al Comune di Milano, ma solo dopo aver ascoltato chi ha partecipato e chi è interessato a dare il suo contributo a questi temi. Dicci se ti riconosci in quello che abbiamo scritto, cosa manca e cosa non torna: un’idea dimenticata, un numero sbagliato, una frase che non rappresenta ciò che hai detto.</p>
+    <p>Hai poco tempo? Su ogni proposta puoi anche solo dire se sei d’accordo o in disaccordo, senza registrarti. Lasciare un commento però ci aiuta di più: ci permette di riportare la tua opinione in modo più approfondito.</p>
+  </div>
+
+  <div class="sec" id="proposte"><h2>Le sei proposte</h2></div>
+
+  <div class="grid" id="topics"></div>
+  <div class="all"><a href="https://deliberate.gr/orgs/54" target="_blank" rel="noopener">Vedi le proposte su Deliberate →</a></div>
+
+  <div class="sec" id="partecipa"><h2>Come partecipare</h2></div>
+  <p class="note">Hai già creato un account durante l’evento del 1° ottobre? Non serve registrarsi di nuovo: accedi con il tuo account e partecipa.</p>
+  <p class="note alt">Non vuoi registrarti? Apri una proposta e clicca su d’accordo / in disaccordo (<em>Agree / Disagree</em>). Per lasciare un commento, invece, serve un account: segui i passaggi qui sotto.</p>
+  <div class="steps">
+    <div class="step"><b>1</b><br>Clicca sulla proposta che preferisci qui sopra (la pagina resta aperta, puoi tornarci quando vuoi).</div>
+    <div class="step"><b>2</b><br>Su Deliberate clicca Registrati / Sign up.</div>
+    <div class="step"><b>3</b><br>Crea un account: collega Google (più veloce) o usa username e password.
+      <small>Da desktop: attendi l’email con il codice di attivazione (controlla lo spam, o clicca “resend code”).</small></div>
+    <div class="step"><b>4</b><br>Apri e commenta: interagisci con la discussione in tempo reale.</div>
+  </div>
+
+  <div class="sec" id="contatti"><h2>Contatti</h2></div>
+  <div class="contact">
+    <p>Hai domande, segnalazioni o correzioni sul report? Scrivici.</p>
+    <!-- ✏️ MODIFICA QUI l'indirizzo email -->
+    <a class="mail" href="mailto:civic-ai@eumans.eu?subject=La%20Citt%C3%A0%20Generativa">civic-ai@eumans.eu</a>
+  </div>
+
+  <footer>
+    <div class="lab">Organizzato da</div>
+    <div class="orgs">
+      <img src="logo-eumans.png" alt="Eumans">
+      <img src="logo-polimi.png" alt="Politecnico di Milano – Dipartimento di Design">
+      <img src="logo-neuroclima.png" alt="Neuroclima">
+      <img class="orbis" src="logo-orbis.png" alt="Orbis">
+    </div>
+    <div class="lab second">Con la collaborazione di</div>
+    <div class="orgs">
+      <img src="logo-humanhall.png" alt="Human Hall">
+      <img src="logo-unimi.png" alt="Università degli Studi di Milano">
+    </div>
+    <div class="eu">
+      <img src="logo-eu.png" alt="Finanziato dall’Unione Europea">
+      <p>La partecipazione del Dipartimento di Design del Politecnico di Milano, di NEUROCLIMA e di ORBIS è finanziata dall’Unione Europea nell’ambito dei contratti 101137711 (NEUROCLIMA) e 101094765 (ORBIS).</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // ✏️ MODIFICA QUI: link e testi delle sei proposte
+  const TOPICS = [
+    { title: "Partecipazione accessibile",
+      text: "Ogni percorso di partecipazione digitale del Comune deve offrire anche modalità in presenza e supporto per chi incontra barriere digitali.",
+      why: "Il divario digitale è stato il tema più discusso online (28 commenti su 77). L’esclusione di persone anziane, con disabilità o con meno competenze è emersa in 3 tavoli, e online sono state proposte soluzioni ibride tra digitale e analogico.",
+      url: "https://www.deliberate.gr/topics/258" },
+    { title: "Restituzione dei percorsi partecipativi",
+      text: "Il Comune deve rendere pubblici gli esiti di ogni percorso partecipativo, spiegando come sono stati considerati i contributi e perché alcune proposte non sono state accolte.",
+      why: "Ai tavoli c’è stato accordo sul fatto che partecipare debba avere un impatto concreto. Molte persone temono una partecipazione solo di facciata e lamentano scarso ascolto da parte delle istituzioni.",
+      url: "https://www.deliberate.gr/topics/259" },
+    { title: "IA trasparente e contestabile",
+      text: "Ogni uso dell’IA da parte del Comune deve essere dichiarato, spiegabile e contestabile, con la possibilità di chiedere una revisione umana.",
+      why: "Online si chiede di sapere chi detiene i dati e chi scrive l’algoritmo, di capire come l’IA riassume i contributi e di poter contestare le decisioni. Una commissione etica è stata proposta in 2 tavoli.",
+      url: "https://www.deliberate.gr/topics/260" },
+    { title: "Alfabetizzazione digitale e sull’IA",
+      text: "Il Comune deve garantire un programma gratuito e continuativo di alfabetizzazione digitale e sull’IA, rivolto a tutte le età.",
+      why: "11 messaggi online parlano di competenze e alfabetizzazione, dall’infanzia alla terza età. La formazione all’uso critico dell’IA e una pagina del Comune dedicata sono state proposte ai tavoli.",
+      url: "https://www.deliberate.gr/topics/261" },
+    { title: "Data center e impatti sul territorio",
+      text: "Milano deve rendere pubblici i dati e gli impatti dei data center e valutare gli effetti sul territorio prima di autorizzarne di nuovi.",
+      why: "Online si chiede di sapere quanto consumano i data center attuali prima di costruirne altri, e a cosa servono i dati che conservano. Su questo tema le opinioni erano divise.",
+      url: "https://www.deliberate.gr/topics/262" },
+    { title: "Mobilità smart e gemello digitale",
+      text: "Milano deve valutare chi beneficia e chi rischia di restare escluso dai progetti di mobilità smart e dal gemello digitale.",
+      why: "La mobilità è uno dei cinque temi individuati online e ha avuto un tavolo dedicato. Il gemello digitale è stato discusso in 8 messaggi, con l’esempio di Bologna e il timore che escluda parti della popolazione.",
+      url: "https://www.deliberate.gr/topics/263" },
+  ];
+
+  const grid = document.getElementById("topics");
+  TOPICS.forEach((t, i) => {
+    const c = document.createElement("div");
+    c.className = "card";
+    c.innerHTML = `<span class="num">${String.fromCharCode(65 + i)}</span>
+      <div class="body"><h3></h3><p></p></div>
+      <a class="go" target="_blank" rel="noopener">Partecipa su Deliberate →</a>`;
+    c.querySelector("h3").textContent = t.title;
+    c.querySelector(".body p").textContent = t.text;
+    c.querySelector("a.go").href = t.url;
+    grid.appendChild(c);
+  });
+</script>
+</body>
+</html>
